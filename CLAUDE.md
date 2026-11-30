@@ -41,7 +41,8 @@ directamente. No armar páginas de comparación ni selectores dentro del sitio.
   contraste) y el encabezado del celular. Se carga en todas las páginas
   después de su CSS propio y usa `!important` a propósito.
 - El único contacto con botones son los flotantes (Correo / WhatsApp) de
-  `config.js`. La franja "Hablemos de su proyecto" y los botones del pie se
+  `config.js`. **Van solo con ícono, sin texto, a pedido del cliente**
+  (excepción a la regla de "acciones con texto"); tienen `aria-label`. La franja "Hablemos de su proyecto" y los botones del pie se
   quitaron a pedido.
 - Cada página tiene en su `<head>` un script corto que agrega `rd-cargando`
   (oculta el bloque principal hasta que `animaciones.js` lo prepara, máximo

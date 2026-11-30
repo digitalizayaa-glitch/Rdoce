@@ -118,9 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
         position: relative;
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: center;
+        width: 56px;
         height: 56px;
-        min-width: 56px;
         padding: 0;
         border: 0;
         border-radius: 28px;
@@ -136,21 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     .rd-float-btn.rd-wa { background: #25d366; }
     .rd-float-btn:hover { box-shadow: 0 14px 34px rgba(0,0,0,.32); transform: translateY(-2px); }
     .rd-float-btn:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
-    .rd-float-label {
-        max-width: 0;
-        white-space: nowrap;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: .02em;
-        opacity: 0;
-        transition: max-width .3s ease, opacity .2s ease, padding .3s ease;
-    }
-    .rd-float-btn:hover .rd-float-label,
-    .rd-float-btn:focus-visible .rd-float-label {
-        max-width: 220px;
-        opacity: 1;
-        padding-left: 20px;
-    }
     .rd-float-icon {
         flex: 0 0 56px;
         height: 56px;
@@ -193,24 +178,15 @@ document.addEventListener("DOMContentLoaded", () => {
         75%  { transform: scale(.98); }
         100% { transform: scale(1); }
     }
-    /* Celular: los botones muestran siempre su nombre, para que
-       nadie tenga que adivinar qué hace cada ícono */
-    .rd-float-corto { display: none; }
+    /* Celular: los dos botones en una fila, para tapar menos contenido */
     @media (max-width: 768px) {
-        /* Los dos botones en una fila, para tapar menos contenido */
-        .rd-float { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); flex-direction: row; gap: 8px; }
-        .rd-float-btn { height: 52px; }
-        .rd-float-icon { flex-basis: 48px; height: 52px; }
-        .rd-float-btn .rd-float-label,
-        .rd-float-btn:hover .rd-float-label { max-width: none; opacity: 1; padding-left: 18px; font-size: 16px; }
-        .rd-float-largo { display: none; }
-        .rd-float-corto { display: inline; }
+        .rd-float { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); flex-direction: row; gap: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
         .rd-float-btn { animation: none; opacity: 1; transform: none; }
         .rd-float.rd-pop-contacto .rd-float-btn { animation: none; }
         .rd-wa::after { animation: none; }
-        .rd-float-btn, .rd-float-label { transition: none; }
+        .rd-float-btn { transition: none; }
     }`;
 
     const ICON_EMAIL =
@@ -261,12 +237,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const email = document.createElement("a");
         email.className = "rd-float-btn rd-email";
         email.setAttribute("aria-label", "Escribir por correo a " + (cfg.email || "R Doce"));
-        email.title = cfg.email || "";
         email.href =
             "mailto:" + (cfg.email || "") +
             "?subject=" + encodeURIComponent("Consulta para R Doce" + (pagina ? " – " + pagina : ""));
         email.innerHTML =
-            '<span class="rd-float-label"><span class="rd-float-largo">' + (cfg.email || "Correo") + '</span><span class="rd-float-corto">Correo</span></span>' +
             '<span class="rd-float-icon">' + ICON_EMAIL + "</span>";
 
         /* WhatsApp */
@@ -274,7 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
         wa.className = "rd-float-btn rd-wa";
         wa.setAttribute("aria-label", "Escribir por WhatsApp a R Doce");
         wa.innerHTML =
-            '<span class="rd-float-label"><span class="rd-float-largo">Escríbanos por WhatsApp</span><span class="rd-float-corto">WhatsApp</span></span>' +
             '<span class="rd-float-icon">' + ICON_WA + "</span>";
 
         const numero = String(cfg.whatsapp || "").replace(/\D/g, "");
